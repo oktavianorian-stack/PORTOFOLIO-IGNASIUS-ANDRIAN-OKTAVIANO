@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Activity, ArrowDownRight, Bot, Cog, Cpu, Eye, RotateCcw, Zap } from 'lucide-react';
 import { PROFILE, TECH_STICKERS } from '../data/portfolioData';
+import GlassLensCursor from './GlassLensCursor';
 
 const ICON_MAP = {
   Cpu,
@@ -30,6 +31,7 @@ export default function Hero() {
         className="hero-bg-image"
       />
       <div className="hero-vignette" />
+      <GlassLensCursor containerRef={constraintsRef} />
 
       {/* Interactive Draggable Engineering Modules */}
       <div key={resetKey} className="stickers-layer">
