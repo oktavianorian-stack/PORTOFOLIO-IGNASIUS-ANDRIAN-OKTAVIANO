@@ -1,26 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 
-export default function GlassLensCursor({ containerRef, children }) {
+export default function GlassLensCursor({ containerRef }) {
   const [pos, setPos] = useState({ x: -300, y: -300, visible: false });
-  const [containerSize, setContainerSize] = useState({ width: 1440, height: 900 });
   const targetRef = useRef({ x: -300, y: -300 });
   const currentRef = useRef({ x: -300, y: -300 });
   const visibleRef = useRef(false);
   const rafRef = useRef(null);
 
-  const lensSize = 156;
-  const zoom = 1.32;
+  const lensSize = 152;
 
   useEffect(() => {
     const container = containerRef?.current;
     if (!container) return;
-
-    const updateSize = () => {
-      const rect = container.getBoundingClientRect();
-      setContainerSize({ width: rect.width, height: rect.height });
-    };
-    updateSize();
-    window.addEventListener('resize', updateSize);
 
     const handleMouseMove = (e) => {
       const rect = container.getBoundingClientRect();
@@ -45,8 +36,8 @@ export default function GlassLensCursor({ containerRef, children }) {
     container.addEventListener('mouseleave', handleMouseLeave);
 
     const animate = () => {
-      currentRef.current.x += (targetRef.current.x - currentRef.current.x) * 0.2;
-      currentRef.current.y += (targetRef.current.y - currentRef.current.y) * 0.2;
+      currentRef.current.x += (targetRef.current.x - currentRef.current.x) * 0.22;
+      currentRef.current.y += (targetRef.current.y - currentRef.current.y) * 0.22;
 
       setPos((prev) => ({
         ...prev,
@@ -58,7 +49,6 @@ export default function GlassLensCursor({ containerRef, children }) {
     rafRef.current = requestAnimationFrame(animate);
 
     return () => {
-      window.removeEventListener('resize', updateSize);
       container.removeEventListener('mousemove', handleMouseMove);
       container.removeEventListener('mouseleave', handleMouseLeave);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
@@ -68,8 +58,6 @@ export default function GlassLensCursor({ containerRef, children }) {
   if (!pos.visible) return null;
 
   const radius = lensSize / 2;
-  const tx = radius - pos.x * zoom;
-  const ty = radius - pos.y * zoom;
 
   return (
     <div
@@ -81,20 +69,6 @@ export default function GlassLensCursor({ containerRef, children }) {
         transform: `translate3d(${pos.x - radius}px, ${pos.y - radius}px, 0)`,
       }}
     >
-      {/* Real-time magnified Hero scene (background + text + buttons) */}
-      <div
-        className="glass-lens-scene"
-        style={{
-          width: containerSize.width,
-          height: containerSize.height,
-          transform: `translate3d(${tx}px, ${ty}px, 0) scale(${zoom})`,
-          transformOrigin: '0 0',
-        }}
-      >
-        {children}
-      </div>
-
-      {/* Optical Chromatic Rim & Specular Glass Dome Highlight */}
       <div className="glass-lens-specular" />
     </div>
   );
