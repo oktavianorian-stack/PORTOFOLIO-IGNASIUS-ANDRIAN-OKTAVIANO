@@ -17,10 +17,17 @@ export default function About() {
           <div className="section-kicker">About Me</div>
           <h2 className="about-headline">{PROFILE.aboutHeadline}</h2>
 
+          <div className="about-portrait-wrap">
+            <img
+              src="/images/profile-ignas.png"
+              alt={PROFILE.fullName}
+              className="about-portrait-img"
+            />
+            <div className="about-portrait-vignette" aria-hidden="true" />
+            <span className="about-portrait-badge">ATMI // MECHATRONICS</span>
+          </div>
+
           <div className="about-identity-card">
-            <div className="avatar-monogram" aria-hidden="true">
-              {PROFILE.monogram}
-            </div>
             <div>
               <div className="identity-name">{PROFILE.fullName}</div>
               <div className="identity-role">
