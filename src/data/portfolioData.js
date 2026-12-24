@@ -2,7 +2,7 @@ export const PROFILE = {
   shortName: 'IGNAS',
   fullName: 'Ignasius Andrian Oktaviano',
   monogram: 'i.',
-  headlineLight: 'Mechatronics',
+  headlineLight: 'Portfolio',
   headlineHeavy: '2026',
   tagline:
     'A mechatronics engineer focused on smart industrial solutions, robotics, and embedded automation.',

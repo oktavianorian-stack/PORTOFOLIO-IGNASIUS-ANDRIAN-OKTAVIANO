@@ -13,6 +13,44 @@ const ICON_MAP = {
   Zap,
 };
 
+function HeroScene({ isClone = false }) {
+  return (
+    <>
+      <img
+        src="/images/hero-workbench.jpg"
+        alt={isClone ? '' : 'Mechatronics engineering cutting mat workbench with calipers and PLC module'}
+        className="hero-bg-image"
+      />
+      <div className="hero-vignette" />
+
+      <div className="hero-center">
+        <div className="hero-eyebrow">HEY, I&apos;M {PROFILE.shortName} · MECHATRONICS ENGINEER</div>
+        {isClone ? (
+          <div className="hero-title" aria-hidden="true">
+            <span className="hero-title-light">{PROFILE.headlineLight}</span>
+            <span className="hero-title-heavy">{PROFILE.headlineHeavy}</span>
+          </div>
+        ) : (
+          <h1 className="hero-title">
+            <span className="hero-title-light">{PROFILE.headlineLight}</span>
+            <span className="hero-title-heavy">{PROFILE.headlineHeavy}</span>
+          </h1>
+        )}
+        <p className="hero-subtitle">{PROFILE.tagline}</p>
+
+        <div className="hero-cta-row">
+          <a href="#work" className="btn-cream">
+            Explore projects <ArrowDownRight size={17} />
+          </a>
+          <a href="#about-me" className="btn-ghost">
+            About &amp; Stack
+          </a>
+        </div>
+      </div>
+    </>
+  );
+}
+
 export default function Hero() {
   const constraintsRef = useRef(null);
   const [resetKey, setResetKey] = useState(0);
@@ -25,13 +63,16 @@ export default function Hero() {
 
   return (
     <section id="top" ref={constraintsRef} className="hero-section">
-      <img
-        src="/images/hero-workbench.jpg"
-        alt="Mechatronics engineering cutting mat workbench with calipers and PLC module"
-        className="hero-bg-image"
-      />
-      <div className="hero-vignette" />
-      <GlassLensCursor containerRef={constraintsRef} />
+      <HeroScene />
+
+      <GlassLensCursor containerRef={constraintsRef}>
+        <div className="hero-clone-wrapper">
+          <HeroScene isClone />
+          <div className="hero-footer-strip" style={{ visibility: 'hidden' }} aria-hidden="true">
+            <div>{PROFILE.fullName}</div>
+          </div>
+        </div>
+      </GlassLensCursor>
 
       {/* Interactive Draggable Engineering Modules */}
       <div key={resetKey} className="stickers-layer">
@@ -52,7 +93,7 @@ export default function Hero() {
               drag
               dragConstraints={constraintsRef}
               dragElastic={0.18}
-              whileHover={{ scale: 1.05, rotate: 0, zIndex: 40 }}
+              whileHover={{ scale: 1.05, rotate: 0, zIndex: 45 }}
               whileDrag={{ scale: 1.09, rotate: 0, zIndex: 50 }}
               onDragEnd={() => setDragCount((c) => c + 1)}
             >
@@ -67,30 +108,6 @@ export default function Hero() {
           );
         })}
       </div>
-
-      {/* Centered 3D Editorial Typography */}
-      <motion.div
-        className="hero-center"
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div className="hero-eyebrow">HEY, I&apos;M {PROFILE.shortName} · PORTFOLIO</div>
-        <h1 className="hero-title">
-          <span className="hero-title-light">{PROFILE.headlineLight}</span>
-          <span className="hero-title-heavy">{PROFILE.headlineHeavy}</span>
-        </h1>
-        <p className="hero-subtitle">{PROFILE.tagline}</p>
-
-        <div className="hero-cta-row">
-          <a href="#work" className="btn-cream">
-            Explore projects <ArrowDownRight size={17} />
-          </a>
-          <a href="#about-me" className="btn-ghost">
-            About &amp; Stack
-          </a>
-        </div>
-      </motion.div>
 
       {/* Bottom Metadata Strip */}
       <div className="hero-footer-strip">
