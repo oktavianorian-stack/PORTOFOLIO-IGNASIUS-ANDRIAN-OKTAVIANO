@@ -51,7 +51,7 @@ export default function Navbar() {
   return (
     <>
       <a href="#top" className="floating-logo" aria-label="Back to top">
-        <span className="logo-mark">{PROFILE.monogram}</span>
+        <img src="/images/ign-logo.png" alt="IGN Logo" className="logo-img" />
         <span className="logo-tag">IGNAS // MECHATRONICS</span>
       </a>
 

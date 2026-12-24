@@ -27,7 +27,9 @@ export default function Contact() {
   return (
     <section id="contact" className="contact-section">
       <div className="contact-inner">
-        <div className="contact-monogram">{PROFILE.monogram}</div>
+        <div className="contact-monogram">
+          <img src="/images/ign-logo.png" alt="IGN Logo" style={{ height: 26, width: 'auto' }} />
+        </div>
         <h2 className="contact-title">
           <span className="contact-title-light">Contact</span>
           <span className="contact-title-heavy">Me</span>

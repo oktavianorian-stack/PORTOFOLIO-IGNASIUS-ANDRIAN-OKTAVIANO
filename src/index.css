@@ -109,6 +109,13 @@ img {
   line-height: 1;
 }
 
+.logo-img {
+  height: 20px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
 .logo-tag {
   font-family: var(--font-mono);
   font-size: 0.7rem;
